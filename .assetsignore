@@ -1,0 +1,17 @@
+# Files excluded from Cloudflare Workers Static Assets upload
+server.js
+worker.js
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+.admin-config.json
+.dev.vars
+.env
+.env.*
+.gitignore
+.git
+.wrangler
+node_modules
+package.json
+package-lock.json
+README.md

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หลังบ้านจัดการข้อมูล | sweetiecherry 🍒</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#DF4B74" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Itim&family=Mali:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Prompt:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- =========================================================
+       LOGIN VIEW
+       ========================================================= -->
+  <section class="login-screen" id="login-screen" aria-labelledby="login-heading">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-lace" aria-hidden="true"></div>
+        <img class="login-dec login-dec-l" src="assets/dec/cat-earmuffs.png" alt="" aria-hidden="true" />
+        <img class="login-dec login-dec-r" src="assets/dec/kawaii-charms.png" alt="" aria-hidden="true" />
+        <span class="login-badge">sweetiecherry Admin 🍒</span>
+        <h1 id="login-heading">เข้าสู่ระบบหลังบ้าน</h1>
+        <p>จัดการชื่อร้าน โปรไฟล์ และปุ่มลิงก์ทุกเว็บได้จากที่นี่</p>
+      </div>
+
+      <form class="login-form" id="login-form">
+        <label class="field-label" for="admin-password-input">รหัสผ่านหลังบ้าน</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="admin-password-input"
+            class="text-input"
+            placeholder="กรอกรหัสผ่าน..."
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pwd-btn" id="toggle-pwd-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+            👁️
+          </button>
+        </div>
+
+        <p class="login-error" id="login-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+          เข้าสู่ระบบหลังบ้าน 🎀
+        </button>
+
+        <div class="login-footer-links">
+          <a href="index.html" class="back-link">← กลับไปหน้าเว็บหลัก</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DASHBOARD VIEW (Hidden until authenticated)
+       ========================================================= -->
+  <div class="admin-app" id="admin-app" hidden>
+    <!-- Top Admin Navbar -->
+    <header class="admin-topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <span class="topbar-cherry" aria-hidden="true">🍒</span>
+          <div>
+            <strong>sweetiecherry หลังบ้าน</strong>
+            <span class="save-mode-badge" id="save-mode-badge">พร้อมบันทึก</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-ghost">ดูหน้าเว็บจริง ↗</a>
+          <button type="button" class="btn btn-primary" id="save-all-btn">
+            💾 บันทึกทั้งหมด
+          </button>
+          <button type="button" class="btn btn-outline" id="logout-btn" title="ออกจากระบบ">
+            ออก
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace (Editor Left + Live Preview Right) -->
+    <main class="admin-workspace">
+      <!-- LEFT COLUMN: FORMS -->
+      <div class="editor-column">
+        <!-- Card 1: Profile Info -->
+        <section class="panel-card" aria-labelledby="sec-profile-title">
+          <div class="panel-head">
+            <h2 id="sec-profile-title">🎀 ข้อมูลโปรไฟล์ &amp; แบนเนอร์</h2>
+          </div>
+
+          <div class="panel-body">
+            <!-- Avatar Picker -->
+            <div class="avatar-editor-row">
+              <div class="avatar-editor-thumb">
+                <img id="editor-avatar-preview" src="assets/avatar.png" alt="ตัวอย่างรูปโปรไฟล์" />
+              </div>
+              <div class="avatar-editor-controls">
+                <label class="field-label" for="avatar-file-input">รูปโปรไฟล์ร้าน</label>
+                <div class="avatar-btn-group">
+                  <label class="btn btn-soft btn-sm file-btn">
+                    📷 อัปโหลดรูปใหม่
+                    <input type="file" id="avatar-file-input" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn btn-ghost btn-sm" id="reset-avatar-btn">
+                    ใช้รูปมาสคอตเดิม
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="input-avatar-url"
+                  class="text-input input-sm"
+                  placeholder="หรือวาง URL รูปภาพ (เช่น assets/avatar.png)"
+                />
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="input-banner-prefix">ป้ายเล็กบนแบนเนอร์</label>
+                <input type="text" id="input-banner-prefix" class="text-input" placeholder="cutie" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-banner-title">หัวข้อใหญ่บนแบนเนอร์</label>
+                <input type="text" id="input-banner-title" class="text-input" placeholder="SWEETIECHERRY" />
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="input-handle">ชื่อแฮนเดิล (@ชื่อร้าน)</label>
+                <input type="text" id="input-handle" class="text-input" placeholder="@sweetiecherry" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-shop-tag">แท็กใต้ชื่อร้าน</label>
+                <input type="text" id="input-shop-tag" class="text-input" placeholder="ร้านคุณจิน ♡ By nongjinjin" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-bio">คำแนะนำร้าน (Bio)</label>
+              <textarea id="input-bio" class="text-input textarea-input" rows="3" placeholder="เขียนคำอธิบายร้าน..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Links Manager -->
+        <section class="panel-card" aria-labelledby="sec-links-title">
+          <div class="panel-head panel-head-split">
+            <h2 id="sec-links-title">🔗 ปุ่มลิงก์เว็บไซต์ทั้งหมด</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="add-link-btn">
+              + เพิ่มปุ่มเว็บใหม่
+            </button>
+          </div>
+
+          <div class="panel-body">
+            <div class="links-editor-list" id="links-editor-list"></div>
+          </div>
+        </section>
+
+        <!-- Card 3: Backup & Security Settings -->
+        <section class="panel-card" aria-labelledby="sec-settings-title">
+          <div class="panel-head">
+            <h2 id="sec-settings-title">⚙️ สำรองข้อมูล &amp; เปลี่ยนรหัสผ่าน</h2>
+          </div>
+
+          <div class="panel-body">
+            <div class="tools-row">
+              <button type="button" class="btn btn-soft btn-sm" id="export-json-btn">
+                ⬇️ ดาวน์โหลด links.json
+              </button>
+              <label class="btn btn-soft btn-sm file-btn">
+                ⬆️ นำเข้า links.json
+                <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-default-btn">
+                ↺ รีเซ็ตค่าเริ่มต้น
+              </button>
+            </div>
+
+            <hr class="panel-sep" />
+
+            <form class="pwd-change-form" id="pwd-change-form">
+              <p class="sub-section-title">เปลี่ยนรหัสผ่านเข้าหลังบ้าน</p>
+              <div class="field-grid-2">
+                <input
+                  type="password"
+                  id="current-pwd-input"
+                  class="text-input input-sm"
+                  placeholder="รหัสผ่านเดิม"
+                  autocomplete="current-password"
+                />
+                <input
+                  type="password"
+                  id="new-pwd-input"
+                  class="text-input input-sm"
+                  placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)"
+                  autocomplete="new-password"
+                />
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm">
+                🔐 บันทึกรหัสผ่านใหม่
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE MINI PREVIEW -->
+      <aside class="preview-column" aria-label="ตัวอย่างหน้าเว็บแบบเรียลไทม์">
+        <div class="preview-sticky">
+          <div class="preview-label-bar">
+            <span>👀 ตัวอย่างหน้าเว็บจริง (Live Preview)</span>
+            <span class="dirty-dot" id="dirty-indicator" hidden>● ยังไม่ได้บันทึก</span>
+          </div>
+
+          <div class="mini-bio-frame">
+            <div class="mini-hero">
+              <div class="mini-prefix" id="pv-prefix">cutie</div>
+              <div class="mini-title" id="pv-title">SWEETIECHERRY</div>
+              <div class="mini-scallop"></div>
+              <div class="mini-avatar-wrap">
+                <img id="pv-avatar" src="assets/avatar.png" alt="พรีวิวรูปโปรไฟล์" />
+              </div>
+            </div>
+
+            <div class="mini-body">
+              <div class="mini-handle" id="pv-handle">@sweetiecherry 🍒</div>
+              <div class="mini-tag" id="pv-tag">ร้านคุณจิน ♡ By nongjinjin</div>
+              <p class="mini-bio" id="pv-bio"></p>
+              <div class="mini-links" id="pv-links"></div>
+            </div>
+
+            <div class="mini-footer">♡ sweetiecherry 🍒 ร้านคุณจิน ♡</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

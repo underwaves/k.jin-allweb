@@ -1,0 +1,37 @@
+{
+  "_guide": "แก้ไขชื่อร้าน ลิงก์เว็บ ปุ่มกด หรือไอคอนได้ที่ไฟล์นี้ หรือผ่านหน้าหลังบ้าน (admin.html) ค่ะ",
+  "profile": {
+    "bannerPrefix": "cutie",
+    "bannerTitle": "SWEETIECHERRY",
+    "handle": "@sweetiecherry",
+    "shopTag": "ร้านคุณจิน ♡ By nongjinjin",
+    "bio": "ยินดีต้อนรับสู่ร้าน sweetiecherry 🍒 รวมทุกเว็บของร้านคุณจิน ดูเรทราคา คลังเครดิตรีวิว และช่องทางชำระเงิน กดเลือกด้านล่างได้เลยค้าบ~",
+    "avatar": "assets/avatar.png"
+  },
+  "primaryLinks": [
+    {
+      "id": "main-shop",
+      "icon": "assets/dec/cat-earmuffs.png",
+      "label": "หน้าร้านหลัก & ดูเรทราคา",
+      "sublabel": "Cute Commission Shop · บริการทั้งหมด",
+      "url": "https://sweetiecherry.wo-nad.workers.dev/",
+      "theme": "berry"
+    },
+    {
+      "id": "credit-reviews",
+      "icon": "assets/dec/pretzel-cat.png",
+      "label": "คลังเครดิต & รีวิวลูกค้า",
+      "sublabel": "รวมรีวิวจริงจากลูกค้าร้านคุณจิน 100%",
+      "url": "https://sweetiecherrycredit.wo-nad.workers.dev/",
+      "theme": "cream"
+    },
+    {
+      "id": "payment-hub",
+      "icon": "assets/dec/bread-cat.png",
+      "label": "ชำระเงิน (How 2 Pay)",
+      "sublabel": "QR PromptPay · K Plus · Wallet",
+      "url": "https://sweetiecherry-payment.wo-nad.workers.dev/",
+      "theme": "rose"
+    }
+  ]
+}

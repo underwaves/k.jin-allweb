@@ -1,0 +1,867 @@
+/* ============================================================================
+   sweetiecherry 🍒 - All Links Bio Hub Stylesheet
+   Layout inspired by Image 1 (Link in Bio Template)
+   Visual Theme inspired by Image 2 (Strawberry-Cherry Gingham & Lace Cutie)
+   ============================================================================ */
+
+:root {
+  /* Core Cherry / Strawberry Palette from Image 2 */
+  --cherry-deep: #b8214b;
+  --cherry-main: #dc3f6b;
+  --cherry-mid: #e95d84;
+  --rose-soft: #f588a6;
+  --pink-lace: #ffb8cc;
+  --pink-blush: #ffd9e5;
+  --pink-mist: #fff0f5;
+  --cream-white: #fffdfd;
+  --cream-warm: #fff8f2;
+
+  /* Text */
+  --ink-berry: #5c1931;
+  --ink-muted: #8a4a61;
+  --ink-white: #ffffff;
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Mali', cursive, sans-serif;
+  --font-cute: 'Mali', 'Itim', cursive, sans-serif;
+  --font-body: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Elevation */
+  --shadow-shell: 0 24px 64px rgba(184, 33, 75, 0.18), 0 4px 16px rgba(220, 63, 107, 0.12);
+  --shadow-pill: 0 5px 14px rgba(196, 46, 90, 0.18);
+  --shadow-pill-hover: 0 10px 22px rgba(196, 46, 90, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink-berry);
+  background:
+    radial-gradient(ellipse at 50% 0%, #fff8fa 0%, transparent 55%),
+    radial-gradient(circle at 14% 22%, rgba(255, 206, 223, 0.78) 0%, transparent 44%),
+    radial-gradient(circle at 86% 26%, rgba(255, 192, 214, 0.72) 0%, transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(244, 152, 180, 0.42) 0%, transparent 56%),
+    linear-gradient(180deg, #fff4f8 0%, #ffe4ee 52%, #ffd5e4 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 14px 48px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ============================================================================
+   DREAMY STRAWBERRY-MILK GINGHAM, LACE CANOPY & SOFT CLOUDS BACKDROP
+   ============================================================================ */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Subtle pastel gingham + polka-dot stationery wallpaper with soft radial fade */
+.bg-pattern-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(244, 158, 185, 0.14) 50%, transparent 50%),
+    linear-gradient(rgba(244, 158, 185, 0.14) 50%, transparent 50%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.5px, transparent 1.8px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.95) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+/* Delicate frosted strawberry-lace canopy along top of viewport (echoes Image 2) */
+.bg-top-canopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(240, 128, 160, 0.42) 0%, rgba(255, 182, 206, 0.25) 100%);
+  z-index: 2;
+}
+
+.bg-top-canopy::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 12px;
+  background-image: radial-gradient(circle at 14px 0, rgba(255, 255, 255, 0.82) 10px, transparent 10.6px);
+  background-size: 28px 12px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 4px rgba(210, 72, 114, 0.12));
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(22px);
+}
+
+.cloud-1 {
+  width: 460px;
+  height: 240px;
+  top: -30px;
+  left: -90px;
+}
+
+.cloud-2 {
+  width: 500px;
+  height: 250px;
+  top: 18%;
+  right: -130px;
+}
+
+.cloud-3 {
+  width: 560px;
+  height: 240px;
+  bottom: -50px;
+  left: 14%;
+}
+
+/* Soft dreamy cream cloud horizon at bottom of screen (echoes Image 2 bottom clouds) */
+.bg-bottom-clouds {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -18px;
+  height: 92px;
+  background:
+    radial-gradient(ellipse 140px 64px at 8% 95%, rgba(255, 252, 253, 0.92) 0%, transparent 72%),
+    radial-gradient(ellipse 180px 76px at 26% 100%, rgba(255, 250, 252, 0.88) 0%, transparent 74%),
+    radial-gradient(ellipse 200px 72px at 50% 100%, rgba(255, 252, 253, 0.9) 0%, transparent 74%),
+    radial-gradient(ellipse 180px 78px at 74% 98%, rgba(255, 250, 252, 0.9) 0%, transparent 74%),
+    radial-gradient(ellipse 150px 66px at 93% 95%, rgba(255, 252, 253, 0.92) 0%, transparent 72%);
+  filter: blur(2px);
+}
+
+/* Delicate pearl-white & rose glints subtly twinkling in background */
+.bg-glint {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 0 10px rgba(235, 96, 138, 0.32);
+  animation: glintPulse 4.2s ease-in-out infinite;
+  user-select: none;
+}
+
+.glint-1 { top: 15%; left: 12%; font-size: 1.05rem; animation-delay: 0s; }
+.glint-2 { top: 26%; right: 13%; font-size: 0.95rem; color: rgba(228, 92, 132, 0.48); animation-delay: 1.1s; }
+.glint-3 { top: 52%; left: 9%; font-size: 1.1rem; animation-delay: 2.1s; }
+.glint-4 { top: 62%; right: 11%; font-size: 1rem; animation-delay: 0.6s; }
+.glint-5 { bottom: 18%; left: 16%; font-size: 0.9rem; color: rgba(228, 92, 132, 0.45); animation-delay: 1.7s; }
+.glint-6 { bottom: 20%; right: 17%; font-size: 1.05rem; animation-delay: 2.8s; }
+
+@keyframes glintPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.88) translateY(0px); }
+  50% { opacity: 0.95; transform: scale(1.12) translateY(-4px); }
+}
+
+/* Tiny bakery-cat stickers gently falling behind the card */
+.falling-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fall-mini {
+  position: absolute;
+  top: -64px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 5px rgba(196, 46, 90, 0.14));
+  animation-name: driftDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(-10deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--fall-op, 0.65);
+  }
+  33% {
+    transform: translate3d(var(--sway, 16px), 34vh, 0) rotate(9deg);
+  }
+  66% {
+    transform: translate3d(calc(var(--sway, 16px) * -0.85), 72vh, 0) rotate(-8deg);
+  }
+  88% {
+    opacity: var(--fall-op, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 16px) * 0.4), 112vh, 0) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* Evenly spread across left/right sides & gently behind card with staggered negative delays */
+.fm-1  { left: 4%;  width: 34px; --fall-op: 0.72; --sway: 14px;  animation-duration: 16s; animation-delay: -2s; }
+.fm-2  { left: 11%; width: 28px; --fall-op: 0.62; --sway: -16px; animation-duration: 19s; animation-delay: -11s; }
+.fm-3  { left: 18%; width: 32px; --fall-op: 0.68; --sway: 12px;  animation-duration: 17s; animation-delay: -6s; }
+.fm-4  { left: 25%; width: 17px; --fall-op: 0.58; --sway: -12px; animation-duration: 21s; animation-delay: -15s; }
+.fm-5  { left: 32%; width: 30px; --fall-op: 0.50; --sway: 14px;  animation-duration: 20s; animation-delay: -9s; }
+.fm-6  { left: 43%; width: 30px; --fall-op: 0.45; --sway: -10px; animation-duration: 18s; animation-delay: -4s; }
+.fm-7  { left: 57%; width: 38px; --fall-op: 0.45; --sway: 12px;  animation-duration: 22s; animation-delay: -13s; }
+.fm-8  { left: 68%; width: 34px; --fall-op: 0.55; --sway: -14px; animation-duration: 19s; animation-delay: -7s; }
+.fm-9  { left: 75%; width: 34px; --fall-op: 0.66; --sway: 15px;  animation-duration: 17s; animation-delay: -1s; }
+.fm-10 { left: 82%; width: 34px; --fall-op: 0.72; --sway: -15px; animation-duration: 15s; animation-delay: -10s; }
+.fm-11 { left: 89%; width: 30px; --fall-op: 0.68; --sway: 14px;  animation-duration: 18s; animation-delay: -5s; }
+.fm-12 { left: 94%; width: 26px; --fall-op: 0.60; --sway: -12px; animation-duration: 20s; animation-delay: -14s; }
+.fm-13 { left: 8%;  width: 30px; --fall-op: 0.64; --sway: 18px;  animation-duration: 23s; animation-delay: -17s; }
+.fm-14 { left: 86%; width: 32px; --fall-op: 0.64; --sway: -16px; animation-duration: 21s; animation-delay: -16s; }
+
+/* ============================================================================
+   MAIN LINK-IN-BIO VERTICAL SHEET (Image 1 Mobile Proportions)
+   ============================================================================ */
+.bio-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: var(--cream-white);
+  border-radius: 34px;
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.52),
+    0 26px 64px rgba(184, 33, 75, 0.2),
+    0 6px 18px rgba(220, 63, 107, 0.12);
+  overflow: hidden;
+  animation: shellEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shellEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================================
+   SECTION 1: HEADER BANNER (Image 2 Red-Pink Gingham + Scalloped Lace + Avatar)
+   ============================================================================ */
+.hero-banner {
+  position: relative;
+  padding: 28px 20px 78px;
+  text-align: center;
+  /* Signature Red-Pink Gingham Check from Image 2 */
+  background-color: #e66287;
+  background-image:
+    linear-gradient(90deg, rgba(210, 48, 93, 0.34) 50%, transparent 50%),
+    linear-gradient(rgba(210, 48, 93, 0.34) 50%, transparent 50%),
+    radial-gradient(circle at 50% 30%, rgba(255, 224, 236, 0.32), transparent 68%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+
+/* Subtle white scalloped lace edge at the very top (from Image 2) */
+.top-lace-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-image: radial-gradient(circle at 12px 0, #fff8fa 9px, transparent 9.6px);
+  background-size: 24px 14px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 3px rgba(175, 32, 74, 0.2));
+}
+
+/* Subtle sparkles inside banner */
+.banner-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.sticker {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sticker-sparkle-1 {
+  top: 22px;
+  left: 22%;
+  color: #fff6fa;
+  font-size: 0.82rem;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.sticker-sparkle-2 {
+  top: 24px;
+  right: 22%;
+  color: #fff6fa;
+  font-size: 0.8rem;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: twinkle 3.4s ease-in-out infinite 1.2s;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+/* Header Display Title (Image 1 "bloom in SPRING" -> Image 2 Bubble Glossy Look) */
+.banner-title-wrap {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.banner-prefix {
+  font-family: var(--font-cute);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: rgba(184, 33, 75, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  padding: 2px 14px;
+  box-shadow: 0 3px 8px rgba(145, 20, 56, 0.2);
+}
+
+.banner-main {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 6vw, 1.9rem);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: #fff6f9;
+  -webkit-text-stroke: 1.4px #b8214b;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #b8214b,
+    0 4px 12px rgba(140, 16, 52, 0.34),
+    0 0 18px rgba(255, 232, 240, 0.65);
+}
+
+/* Scalloped pink lace ribbon strip separating banner & profile (exact signature of Image 1) */
+.banner-scallop-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  background: linear-gradient(180deg, #ffadc4 0%, #ff9ab7 100%);
+  border-top: 2px dashed rgba(255, 255, 255, 0.85);
+}
+
+.banner-scallop-ribbon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 12px;
+  background-image: radial-gradient(circle at 12px 0, #ff9ab7 10px, transparent 10.6px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+  z-index: 2;
+}
+
+/* Centered Overlapping Scalloped Flower Avatar Badge (matching Image 1) */
+.avatar-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: -56px;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.avatar-scallop-ring {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  /* Cute cookie-scallop pink frame via dashed thick border + glow */
+  background: linear-gradient(145deg, #ff9bb8 0%, #f1628b 100%);
+  padding: 6px;
+  box-shadow:
+    0 0 0 4px #ffd4e1,
+    0 8px 20px rgba(184, 33, 75, 0.26);
+}
+
+.avatar-scallop-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 4px dotted #ff9bb8;
+  pointer-events: none;
+}
+
+.avatar-inner-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  background: #ffeef4;
+}
+
+.avatar-inner-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.avatar-scallop-ring:hover .avatar-inner-frame img {
+  transform: scale(1.06);
+}
+
+.avatar-bow-badge {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #ff9bb8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 3px 8px rgba(184, 33, 75, 0.22);
+}
+
+/* ============================================================================
+   SECTION 2: PROFILE + PRIMARY WEBSITE BUTTONS
+   (Vertical thin pink pinstripes matching Image 1!)
+   ============================================================================ */
+.profile-section {
+  position: relative;
+  padding: 72px 24px 30px;
+  text-align: center;
+  background-color: #fffdfe;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 17px,
+    rgba(246, 168, 193, 0.26) 17px,
+    rgba(246, 168, 193, 0.26) 18.5px
+  );
+  overflow: hidden;
+}
+
+.profile-meta {
+  margin-bottom: 22px;
+}
+
+.profile-handle {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-cute);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+  letter-spacing: 0.01em;
+}
+
+.handle-cherry {
+  font-size: 1.25rem;
+}
+
+.profile-shop-tag {
+  margin: 4px 0 10px;
+  display: inline-block;
+  font-family: var(--font-cute);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cherry-main);
+  background: rgba(255, 224, 235, 0.78);
+  border: 1px solid #ffc0d3;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+
+.profile-bio {
+  margin: 0 auto;
+  max-width: 340px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* ============================================================================
+   PILL LINK BUTTONS (Image 1 Stacked Pill Design + Image 2 Candy Gloss)
+   ============================================================================ */
+.pill-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 348px;
+  margin: 0 auto;
+}
+
+.bio-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.22s ease;
+  box-shadow: var(--shadow-pill);
+  overflow: hidden;
+}
+
+/* Subtle candy gloss highlight along top edge */
+.bio-pill::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  right: 14px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.bio-pill:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--shadow-pill-hover);
+}
+
+.bio-pill:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.bio-pill:focus-visible {
+  outline: 3px solid var(--cherry-deep);
+  outline-offset: 3px;
+}
+
+/* 3 Harmonious Strawberry-Cherry Pill Variants (replacing Image 1's sage/cream/peach) */
+.pill-berry {
+  background: linear-gradient(135deg, #df4570 0%, #c92d59 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.pill-cream {
+  background: linear-gradient(135deg, #fff3f7 0%, #ffe0eb 100%);
+  color: var(--ink-berry);
+  border: 2px solid #f7a6be;
+}
+
+.pill-rose {
+  background: linear-gradient(135deg, #f889a7 0%, #ec678c 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.pill-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(160, 24, 64, 0.16);
+  overflow: hidden;
+  padding: 3px;
+}
+
+.pill-cream .pill-icon {
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(220, 63, 107, 0.14);
+}
+
+.pill-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pill-text {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.pill-label {
+  display: block;
+  font-family: var(--font-cute);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.25;
+}
+
+.pill-sublabel {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.9;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill-cream .pill-sublabel {
+  color: var(--ink-muted);
+}
+
+.pill-arrow {
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.pill-cream .pill-arrow {
+  background: rgba(220, 63, 107, 0.12);
+  color: var(--cherry-deep);
+}
+
+.bio-pill:hover .pill-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ============================================================================
+   SECTION 3: GINGHAM FOOTER STRIP + COHESIVE BAKERY VIGNETTE
+   ============================================================================ */
+.gingham-footer {
+  position: relative;
+  padding: 18px 24px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-top: 2px dashed #ffc0d3;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, rgba(255, 198, 217, 0.26) 50%, transparent 50%),
+    linear-gradient(rgba(255, 198, 217, 0.26) 50%, transparent 50%);
+  background-size: 26px 26px;
+  overflow: hidden;
+}
+
+/* Grounded horizontal bakery-cat mini scene (baseline aligned, cohesive shelf) */
+.bakery-vignette {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 18px 8px;
+  border-radius: 999px;
+  background: rgba(255, 252, 253, 0.88);
+  border: 1.5px solid #ffd8e5;
+  box-shadow: 0 4px 12px rgba(220, 63, 107, 0.08);
+}
+
+.vig-item {
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 3px rgba(130, 56, 72, 0.14));
+}
+
+.vig-cookie  { width: 54px; }
+.vig-house   { width: 46px; }
+.vig-pretzel { width: 40px; }
+.vig-cocoa   { width: 46px; }
+
+.footer-actions,
+.footer-credit {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-hub-btn,
+.admin-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: var(--font-cute);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.share-hub-btn {
+  border: 1.5px solid #f7a6be;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--cherry-deep);
+  box-shadow: 0 3px 10px rgba(220, 63, 107, 0.1);
+}
+
+.share-hub-btn:hover {
+  background: #ffe8f0;
+  transform: translateY(-1px);
+}
+
+.admin-entry-btn {
+  border: 1.5px dashed #ef9ab3;
+  background: rgba(255, 240, 245, 0.9);
+  color: var(--ink-muted);
+  box-shadow: 0 2px 8px rgba(220, 63, 107, 0.08);
+}
+
+.admin-entry-btn:hover {
+  background: #ffdde8;
+  border-color: var(--cherry-main);
+  color: var(--cherry-deep);
+  transform: translateY(-1px);
+}
+
+.footer-credit {
+  margin: 0;
+  font-family: var(--font-cute);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   TOAST NOTIFICATION
+   ============================================================================ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 120;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c92d59 0%, #e04a74 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(155, 20, 60, 0.32);
+  font-family: var(--font-cute);
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+   RESPONSIVE: EDGE-TO-EDGE MOBILE EXPERIENCE
+   ============================================================================ */
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+    background: #fff5f8;
+  }
+
+  .ambient-bg {
+    display: none;
+  }
+
+  .bio-shell {
+    max-width: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  .profile-section,
+  .gingham-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .bakery-vignette { gap: 8px; padding: 6px 14px 8px; }
+  .vig-cookie { width: 46px; }
+  .vig-house { width: 40px; }
+  .vig-pretzel { width: 35px; }
+  .vig-cocoa { width: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-layer {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

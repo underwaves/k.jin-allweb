@@ -1,0 +1,22 @@
+.admin-config.json
+.dev.vars
+.env
+.env.*
+.wrangler/
+node_modules/
+
+# Security & build/runtime ignores
+!.env.example
+!.env.sample
+!.env.template
+.open-next/
+.next/
+dist/
+build/
+.venv/
+__pycache__/
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
